@@ -1,0 +1,68 @@
+<!doctype html>
+<h3>Contact us</h3>
+<p class="muted">Send a message or request a consultation. We'll typically respond within 48 hours.</p>
+<form id="contactForm" class="contact-form" onsubmit="return handleSubmit(event)">
+<input type="text" id="name" placeholder="Your name" required />
+<input type="email" id="email" placeholder="Email address" required />
+<input type="text" id="company" placeholder="Company (optional)" />
+<textarea id="message" placeholder="How can we help you?" required></textarea>
+<button type="submit" class="btn">Send message</button>
+<div id="formStatus" class="muted" style="display:none"></div>
+</form>
+<div style="margin-top:12px;font-size:13px;color:var(--muted)">
+Or email us directly: <a href="mailto:hello@eliteledger.com">hello@eliteledger.com</a>
+</div>
+</div>
+</aside>
+</div>
+</section>
+
+
+<footer style="margin-top:30px">
+<div class="container" style="display:flex;align-items:center;gap:12px;flex-wrap:wrap">
+<div style="display:flex;align-items:center;gap:10px">
+<div class="logo" style="width:44px;height:44px">EL</div>
+<div>
+<div style="font-weight:700">Elite Ledger</div>
+<div style="font-size:13px;color:var(--muted)">© <span id="year"></span> All rights reserved</div>
+</div>
+</div>
+<div style="margin-left:auto;color:var(--muted)">Designed for small businesses</div>
+</div>
+</footer>
+</main>
+
+
+<script>
+document.getElementById('year').textContent = new Date().getFullYear();
+
+
+function handleSubmit(e){
+e.preventDefault();
+const name = document.getElementById('name').value.trim();
+const email = document.getElementById('email').value.trim();
+const company = document.getElementById('company').value.trim();
+const message = document.getElementById('message').value.trim();
+const status = document.getElementById('formStatus');
+status.style.display = 'block';
+status.textContent = 'Sending...';
+
+
+// Simple client-side email via mailto fallback. You can replace with server endpoint or Formspree.
+const subject = encodeURIComponent('Website inquiry from ' + name);
+const body = encodeURIComponent('Name: ' + name + '\nEmail: ' + email + '\nCompany: ' + company + '\n\nMessage:\n' + message);
+
+
+// Try to open user's mail client
+const mailto = `mailto:hello@eliteledger.com?subject=${subject}&body=${body}`;
+window.location.href = mailto;
+
+
+setTimeout(()=>{
+status.textContent = 'If your email client did not open, please email hello@eliteledger.com directly.';
+},800);
+return false;
+}
+</script>
+</body>
+</html>
